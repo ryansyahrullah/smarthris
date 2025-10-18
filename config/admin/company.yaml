@@ -1,0 +1,170 @@
+easy_admin:
+    entities:
+        Company:
+            role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\Company'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\CompanyController'
+            new:
+                title: 'Tambah Perusahaan'
+            edit:
+                title: 'Edit Perusahaan'
+            search:
+                title: 'Perusahaan'
+                fields: ['code', 'name']
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-12' }
+                    - { property: 'parent', label: 'Perusahaan Induk', type: 'easyadmin_autocomplete' }
+                    - { type: 'group', css_class: 'col-sm-6 new-row' }
+                    - { property: 'code', label: 'Kode Perusahaan' }
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'name', label: 'Nama Perusahaan' }
+                    - { type: 'group', css_class: 'col-sm-4 new-row' }
+                    - { property: 'birthDay', label: 'Tanggal Berdiri', type: 'birthday', type_options: { placeholder: { year: 'Tahun', month: 'Bulan', day: 'Tanggal' } } }
+                    - { type: 'group', css_class: 'col-sm-4' }
+                    - { property: 'email', label: 'Email' }
+                    - { type: 'group', css_class: 'col-sm-4' }
+                    - { property: 'taxNumber', label: 'NPWP' }
+            show:
+                title: 'Detil Perusahaan'
+                fields:
+                    - { property: 'parent', label: 'Perusahaan Induk' }
+                    - { property: 'code', label: 'Kode Perusahaan' }
+                    - { property: 'name', label: 'Nama Perusahaan' }
+                    - { property: 'birthDay', label: 'Tanggal Berdiri' }
+                    - { property: 'email', label: 'Email' }
+                    - { property: 'address.address', label: 'Alamat'}
+                    - { property: 'address.city', label: 'Kota'}
+                    - { property: 'address.region', label: 'Propinsi'}
+                    - { property: 'address.postalCode', label: 'Kode Pos'}
+                    - { property: 'address.phoneNumber', label: 'No. Telpon'}
+                    - { property: 'address.faxNumber', label: 'No. Fax'}
+                    - { property: 'taxNumber', label: 'NPWP' }
+            list:
+                role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+                title: 'Perusahaan'
+                actions:
+                    - { name: 'company_department', type: 'route', icon: 'university', label: false, title: 'Lihat Department' }
+                    - { name: 'company_address', type: 'route', icon: 'book', label: false, title: 'Lihat Alamat' }
+                fields:
+                    - { property: 'parent', label: 'Perusahaan Induk' }
+                    - { property: 'code', label: 'Kode Perusahaan' }
+                    - { property: 'name', label: 'Nama Perusahaan' }
+
+        Department:
+            role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\Department'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\DepartmentController'
+            new:
+                title: 'Tambah Departemen'
+            edit:
+                title: 'Edit Departemen'
+            search:
+                title: 'Departemen'
+                fields: ['code', 'name']
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-12' }
+                    - { property: 'parent', label: 'Departemen Induk', type: 'easyadmin_autocomplete' }
+                    - { type: 'group', css_class: 'col-sm-6 new-row' }
+                    - { property: 'code', label: 'Kode Departemen' }
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'name', label: 'Nama Departemen' }
+            show:
+                title: 'Detil Departemen'
+                fields:
+                    - { property: 'parent', label: 'Departemen Induk' }
+                    - { property: 'code', label: 'Kode Departemen' }
+                    - { property: 'name', label: 'Nama Departemen' }
+            list:
+                role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+                title: 'Departemen'
+                fields:
+                    - { property: 'parent', label: 'Departemen Induk' }
+                    - { property: 'code', label: 'Kode Departemen' }
+                    - { property: 'name', label: 'Nama Departemen' }
+
+        CompanyDepartment:
+            role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\CompanyDepartment'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\CompanyDepartmentController'
+            templates:
+                list: 'app/company/department.html.twig'
+            new:
+                title: 'Tambah Departemen'
+            edit:
+                title: 'Edit Departemen'
+            search:
+                title: 'Departemen'
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'company', type: 'hidden' }
+                    - { property: 'company_readonly', label: 'Perusahaan', type: 'text', type_options: { mapped: false, attr: { readonly: true } }  }
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'department', label: 'Departemen' }
+            show:
+                title: 'Detil Departemen'
+                fields:
+                    - { property: 'company', label: 'Perusahaan' }
+                    - { property: 'department', label: 'Departemen' }
+            list:
+                role: '%env(string:SEMART_SECURITY_COMPANY_MENU)%'
+                title: 'Departemen'
+                fields:
+                    - { property: 'company', label: 'Perusahaan' }
+                    - { property: 'department', label: 'Departemen' }
+
+        CompanyAddress:
+            role: '%env(string:SEMART_SECURITY_ADDRESS_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\CompanyAddress'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\CompanyAddressController'
+            templates:
+                new: 'app/address/new.html.twig'
+                edit: 'app/address/edit.html.twig'
+                list: 'app/company/address.html.twig'
+            new:
+                title: 'Tambah Alamat'
+            edit:
+                title: 'Edit Alamat'
+            search:
+                title: 'Alamat'
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-12' }
+                    - { property: 'company', label: 'Perusahaan', type: 'easyadmin_autocomplete' }
+                    - { property: 'company_readonly', label: 'Perusahaan', type: 'text', type_options: { mapped: false, attr: { readonly: true } } }
+                    - { property: 'address', label: 'Alamat' }
+                    - { property: 'defaultAddress', label: 'Set Default' }
+                    - { type: 'group', css_class: 'col-sm-6 new-row' }
+                    - { property: 'region', label: 'Propinsi', type: 'easyadmin_autocomplete', type_options: { attr: { class: 'region-select' } } }
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'city', type: 'hidden', type_options: { attr: { class: 'city-id' } } }
+                    - { property: 'city_text', label: 'Kota', type: 'choice', type_options: { attr: { class: 'city-select' }, mapped: false, choices: { 'label.form.empty_value': '' } } }
+                    - { type: 'group', css_class: 'col-sm-4 new-row' }
+                    - { property: 'postalCode', label: 'Kode Pos' }
+                    - { type: 'group', css_class: 'col-sm-4' }
+                    - { property: 'phoneNumber', label: 'No. Telpon' }
+                    - { type: 'group', css_class: 'col-sm-4' }
+                    - { property: 'faxNumber', label: 'No. Fax' }
+            show:
+                title: 'Detil Alamat'
+                fields:
+                    - { property: 'company', label: 'Perusahaan' }
+                    - { property: 'address', label: 'Alamat' }
+                    - { property: 'city', label: 'Kota' }
+                    - { property: 'region', label: 'Propinsi' }
+                    - { property: 'postalCode', label: 'Kode Pos' }
+                    - { property: 'phoneNumber', label: 'No. Telpon' }
+                    - { property: 'faxNumber', label: 'No. Fax' }
+                    - { property: 'defaultAddress', label: 'Set Default' }
+            list:
+                role: '%env(string:SEMART_SECURITY_ADDRESS_MENU)%'
+                title: 'Alamat'
+                fields:
+                    - { property: 'company', label: 'Perusahaan' }
+                    - { property: 'address', label: 'Alamat' }
+                    - { property: 'city', label: 'Kota' }
+                    - { property: 'region', label: 'Propinsi' }
+                    - { property: 'postalCode', label: 'Kode Pos' }
+                    - { property: 'defaultAddress', label: 'Default' }

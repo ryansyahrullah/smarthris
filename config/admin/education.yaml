@@ -1,0 +1,55 @@
+easy_admin:
+    entities:
+        EducationTitle:
+            role: '%env(string:SEMART_SECURITY_MASTER_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\EducationTitle'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\AdminController'
+            new:
+                title: 'Tambah Gelar Pendidikan'
+            edit:
+                title: 'Edit Gelar Pendidikan'
+            search:
+                title: 'Gelar Pendidikan'
+                fields: ['shortName', 'name']
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'shortName', label: 'Gelar' }
+                    - { type: 'group', css_class: 'col-sm-6' }
+                    - { property: 'name', label: 'Nama Gelar' }
+            show:
+                title: 'Detil Gelar Pendidikan'
+                fields:
+                    - { property: 'shortName', label: 'Gelar' }
+                    - { property: 'name', label: 'Nama Gelar' }
+            list:
+                role: '%env(string:SEMART_SECURITY_MASTER_MENU)%'
+                title: 'Gelar Pendidikan'
+                fields:
+                    - { property: 'shortName', label: 'Gelar' }
+                    - { property: 'name', label: 'Nama Gelar' }
+
+        EducationalInstitute:
+            role: '%env(string:SEMART_SECURITY_MASTER_MENU)%'
+            class: 'KejawenLab\Application\SemartHris\Entity\EducationalInstitute'
+            controller: 'KejawenLab\Application\SemartHris\Controller\Admin\AdminController'
+            new:
+                title: 'Tambah Lembaga Pendidikan'
+            edit:
+                title: 'Edit Lembaga Pendidikan'
+            search:
+                title: 'Lembaga Pendidikan'
+                fields: ['name']
+            form:
+                fields:
+                    - { type: 'group', css_class: 'col-sm-12' }
+                    - { property: 'name', label: 'Nama Lembaga' }
+            show:
+                title: 'Detil Lembaga Pendidikan'
+                fields:
+                    - { property: 'name', label: 'Nama Lembaga' }
+            list:
+                role: '%env(string:SEMART_SECURITY_MASTER_MENU)%'
+                title: 'Lembaga Pendidikan'
+                fields:
+                    - { property: 'name', label: 'Nama Lembaga' }
